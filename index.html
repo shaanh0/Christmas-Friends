@@ -1,178 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102d24">
-<title>Christmas Friends · Secret Santa</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d24"><title>Christmas Friends · Secret Santa</title>
 <style>
-:root{--pine:#102d24;--pine2:#194234;--cream:#fff8e9;--gold:#e7c77a;--red:#a83b3b;--muted:#c9d8cc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#24513e 0,#102d24 48%,#091b15 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
-.wrap{width:min(940px,92vw);margin:auto;padding:28px 0 70px;position:relative;z-index:2}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font:700 12px/1.2 system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.pill{border:1px solid #ffffff35;border-radius:999px;padding:9px 13px;color:#f6e8c7;background:#ffffff0b;font:12px system-ui;cursor:pointer}
-.hero{text-align:center;padding:58px 12px 34px}
-.kicker{color:var(--gold);font:700 11px system-ui;letter-spacing:.3em;text-transform:uppercase}
-h1{font-size:clamp(48px,9vw,88px);line-height:.94;margin:17px 0 14px;font-weight:400;letter-spacing:-.055em}
-h1 span{color:var(--gold);font-style:italic}
-.sub{color:#d4dfd4;font:15px/1.7 system-ui;max-width:520px;margin:0 auto}
-.countdown{display:flex;justify-content:center;gap:10px;margin:30px auto 0;flex-wrap:wrap}
-.time{background:#ffffff0d;border:1px solid #ffffff20;border-radius:13px;padding:12px 15px;min-width:72px}
-.time b{display:block;color:var(--gold);font:700 25px system-ui}.time small{font:10px system-ui;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
-.panel{background:linear-gradient(145deg,#ffffff12,#ffffff08);border:1px solid #ffffff25;border-radius:22px;padding:24px;box-shadow:0 18px 55px #0002;backdrop-filter:blur(8px)}
-.panel h2{font-size:25px;font-weight:400;margin:0 0 7px}
-.hint{font:13px/1.6 system-ui;color:var(--muted);margin:0 0 18px}
-label{display:block;font:12px system-ui;color:#e7d8b4;margin-bottom:8px}
-input{width:100%;border-radius:12px;border:1px solid #ffffff35;background:#071b14;color:white;padding:14px 15px;font:15px system-ui;outline:none}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7c77a20}
-.addrow{display:flex;gap:8px}.addrow input{min-width:0}
-button{border:0;border-radius:12px;padding:13px 17px;font:700 13px system-ui;cursor:pointer;transition:.2s}
-button:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.primary{background:var(--gold);color:#18271d}.secondary{background:#ffffff14;border:1px solid #ffffff30;color:var(--cream)}
-.danger{background:#9f3939;color:white}
-.people{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;min-height:36px}
-.person{display:flex;align-items:center;gap:8px;background:#ffffff12;border:1px solid #ffffff20;border-radius:999px;padding:7px 9px 7px 12px;font:13px system-ui}
-.person button{padding:0;background:none;color:#e8c9a5;font-size:17px;line-height:1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
-.full{width:100%;margin-top:13px}
-.status{font:12px/1.5 system-ui;color:var(--gold);margin-top:12px;min-height:18px}
-.reveal-panel{grid-column:1/-1;text-align:center;padding:28px}
-.reveal-panel h2{font-size:30px}
-.reveal-inner{max-width:570px;margin:auto}
-.selectrow{display:flex;gap:9px;max-width:460px;margin:18px auto 0}
-select{flex:1;min-width:0;border:1px solid #ffffff35;border-radius:12px;background:#071b14;color:white;padding:13px;font:14px system-ui}
-.gift{margin:22px auto 5px;width:min(290px,80vw);min-height:180px;border:1px solid #e7c77a75;border-radius:18px;background:linear-gradient(145deg,#a83b3b,#762727);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:0 18px 50px #0004}
-.gift:before{content:"";position:absolute;width:34px;height:100%;background:#e7c77a;left:calc(50% - 17px)}
-.gift:after{content:"";position:absolute;height:34px;width:100%;background:#e7c77a;top:calc(50% - 17px)}
-.gift .bow{position:absolute;top:24px;z-index:1;font-size:42px;filter:drop-shadow(0 2px 2px #0003)}
-.gift .gifttext{position:relative;z-index:2;background:#8d3030;color:#fff8e9;border:1px solid #e7c77a;padding:10px 17px;border-radius:8px;font:700 11px system-ui;letter-spacing:.18em}
-.result{font-size:clamp(30px,6vw,48px);color:var(--gold);margin:18px 0 4px;min-height:54px}
-.result-note{font:13px system-ui;color:var(--muted);min-height:20px}
-.hidden{display:none!important}
-.foot{text-align:center;color:#a9c0ae;font:11px/1.7 system-ui;margin-top:30px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f8edcf;color:#173126;padding:11px 16px;border-radius:999px;font:13px system-ui;z-index:20;box-shadow:0 5px 30px #0005;display:none}
-@media(max-width:700px){main{grid-template-columns:1fr}.reveal-panel{grid-column:auto}.hero{padding-top:45px}.panel{padding:21px}.top{align-items:flex-start}.brand{max-width:160px;line-height:1.5}}
-</style>
-</head>
-<body>
-<canvas id="snow"></canvas>
-<div class="wrap">
-  <div class="top">
-    <div class="brand">✦ A little Christmas magic</div>
-    <button class="pill" id="musicBtn" type="button">♫ Music: off</button>
-  </div>
-  <header class="hero">
-    <div class="kicker">December 25 · The season of giving</div>
-    <h1>Christmas <span>Friends</span></h1>
-    <p class="sub">A little mystery, a little magic, and one special person to make smile. Gather your people and let the secret gifting begin.</p>
-    <div class="countdown" aria-label="Countdown to Christmas">
-      <div class="time"><b id="days">00</b><small>Days</small></div>
-      <div class="time"><b id="hours">00</b><small>Hours</small></div>
-      <div class="time"><b id="mins">00</b><small>Minutes</small></div>
-      <div class="time"><b id="secs">00</b><small>Seconds</small></div>
-    </div>
-  </header>
-
-  <main>
-    <section class="panel">
-      <h2>Who's coming? 🎄</h2>
-      <p class="hint">Add everyone joining the Christmas Friends exchange. You need at least 2 people.</p>
-      <label for="nameInput">PARTICIPANT NAME</label>
-      <div class="addrow">
-        <input id="nameInput" maxlength="32" placeholder="e.g. Alex" autocomplete="off">
-        <button class="primary" id="addBtn">Add +</button>
-      </div>
-      <div class="people" id="peopleList"></div>
-      <div class="actions">
-        <button class="secondary" id="sampleBtn">Add sample names</button>
-        <button class="secondary" id="clearBtn">Clear all</button>
-      </div>
-      <button class="primary full" id="drawBtn">✧ Draw Christmas Friends</button>
-      <div class="status" id="drawStatus" aria-live="polite">Your participant list is saved on this device.</div>
-    </section>
-
-    <section class="panel">
-      <h2>The little rules ✨</h2>
-      <p class="hint">A fair draw, with a little mystery.</p>
-      <div style="font:14px/1.9 system-ui;color:#e3e9df">
-        <p>❄️ Everyone is assigned exactly one person.</p>
-        <p>🎁 Nobody gets their own name.</p>
-        <p>🤫 Reveal one person's pick at a time.</p>
-        <p>💌 Keep your assignment a secret until gift day.</p>
-      </div>
-      <div style="border-top:1px solid #ffffff22;margin-top:20px;padding-top:16px">
-        <div class="kicker" style="letter-spacing:.17em">A tiny reminder</div>
-        <p class="hint" style="margin:8px 0 0">The best gifts aren't always the biggest. They're the ones that say, “I thought of you.”</p>
-      </div>
-    </section>
-
-    <section class="panel reveal-panel">
-      <div class="reveal-inner">
-        <div class="kicker">Your secret is waiting</div>
-        <h2>Ready to meet your Christmas friend?</h2>
-        <p class="hint">After the draw, choose your name and reveal your person. Pass the device around and make sure nobody peeks!</p>
-        <div class="selectrow">
-          <select id="revealSelect" disabled><option value="">Draw names first</option></select>
-          <button class="primary" id="revealBtn" disabled>Reveal</button>
-        </div>
-        <div class="gift" id="giftBox"><div class="bow">🎀</div><div class="gifttext">A SECRET GIFT FOR YOU</div></div>
-        <div class="result" id="resultName">???</div>
-        <div class="result-note" id="resultNote">Your Christmas friend is waiting to be revealed.</div>
-        <button class="secondary" id="hideBtn" disabled>Hide this reveal</button>
-      </div>
-    </section>
-  </main>
-  <div class="foot">Made with a little love, a little sparkle, and lots of Christmas spirit. ✦<br>Christmas Friends · 2026</div>
-</div>
-<div class="toast" id="toast"></div>
+:root{--pine:#102d24;--cream:#fff8e9;--gold:#e7c77a;--muted:#c9d8cc}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#24513e,#102d24 50%,#091b15);color:var(--cream);font-family:Georgia,serif;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}.wrap{width:min(900px,92vw);margin:auto;padding:25px 0 60px;position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center}.brand,.kicker{font:700 11px system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.pill,button{border:1px solid #ffffff30;border-radius:12px;padding:12px 16px;cursor:pointer;font:700 13px system-ui}
+.pill,.secondary{background:#ffffff12;color:var(--cream)}.primary{background:var(--gold);color:#18271d;border:0}
+.hero{text-align:center;padding:54px 10px 28px}h1{font-size:clamp(46px,9vw,82px);line-height:.95;margin:15px 0;font-weight:400;letter-spacing:-.05em}h1 em{color:var(--gold)}
+.sub,.hint{font:14px/1.7 system-ui;color:var(--muted);max-width:540px;margin:0 auto}
+.count{display:flex;justify-content:center;gap:9px;margin-top:25px;flex-wrap:wrap}.time{background:#ffffff0d;border:1px solid #ffffff20;border-radius:12px;padding:10px 14px;min-width:70px}.time b{display:block;color:var(--gold);font:700 23px system-ui}.time small{font:10px system-ui;color:var(--muted);letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:#ffffff0d;border:1px solid #ffffff25;border-radius:20px;padding:23px;backdrop-filter:blur(8px)}
+h2{font-size:25px;font-weight:400;margin:0 0 8px}.hint{margin:0 0 16px;font-size:13px}
+label{display:block;font:11px system-ui;color:var(--gold);margin:13px 0 7px;letter-spacing:.1em}
+input,textarea{width:100%;border:1px solid #ffffff35;border-radius:11px;background:#071b14;color:white;padding:13px;font:14px system-ui}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:8px}.row input{min-width:0}.row button{white-space:nowrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font:12px/1.6 system-ui;color:var(--gold);margin-top:12px;white-space:pre-wrap}
+.people{font:13px/1.8 system-ui;color:#e6eadf;overflow-wrap:anywhere}
+.panel.wide{grid-column:1/-1;text-align:center}.inner{max-width:580px;margin:auto}
+select{width:100%;padding:13px;border-radius:11px;background:#071b14;color:white;border:1px solid #ffffff35;font:14px system-ui}
+.gift{margin:22px auto 12px;width:min(260px,80%);height:145px;background:linear-gradient(145deg,#a83b3b,#762727);border:1px solid #e7c77a;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden}
+.gift:before{content:"";position:absolute;width:30px;height:100%;background:var(--gold)}.gift:after{content:"";position:absolute;width:100%;height:30px;background:var(--gold)}.gift span{position:relative;z-index:1;background:#8d3030;border:1px solid var(--gold);padding:9px 13px;font:700 10px system-ui;letter-spacing:.15em}
+.result{font-size:clamp(30px,6vw,44px);color:var(--gold);min-height:48px;margin:10px 0}.small{font:12px/1.6 system-ui;color:var(--muted)}
+.hidden{display:none!important}.foot{text-align:center;font:11px system-ui;color:#a9c0ae;margin-top:25px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.panel.wide{grid-column:auto}.hero{padding-top:42px}.panel{padding:19px}}
+</style></head>
+<body><canvas id="snow"></canvas><div class="wrap">
+<div class="top"><div class="brand">✦ A little Christmas magic</div><button class="pill" id="music">♫ Music: off</button></div>
+<header class="hero"><div class="kicker">December 25 · The season of giving</div><h1>Christmas <em>Friends</em></h1><p class="sub">A little mystery, a little magic, and one special person to make smile. Gather your people and let the secret gifting begin.</p>
+<div class="count"><div class="time"><b id="d">--</b><small>DAYS</small></div><div class="time"><b id="h">--</b><small>HOURS</small></div><div class="time"><b id="m">--</b><small>MINUTES</small></div><div class="time"><b id="s">--</b><small>SECONDS</small></div></div></header>
+<div class="grid">
+<section class="panel"><h2>Who's coming? 🎄</h2><p class="hint">Add names, one per line. The organiser draws once and shares each private link.</p>
+<label>PARTICIPANTS</label><textarea id="names" placeholder="Aisha&#10;Alex&#10;Jamie&#10;Sam"></textarea>
+<label>ORGANISER SECRET</label><input id="secret" type="password" autocomplete="off" placeholder="Your private organiser key">
+<div class="actions"><button class="primary" id="draw">✧ Draw & create private links</button></div>
+<div class="status" id="drawStatus" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>The little rules ✨</h2><p class="hint">A fair draw, with a little mystery.</p><div class="people">❄️ Everyone gets exactly one person.<br>🎁 Nobody gets their own name.<br>🤫 Each reveal link shows only one assignment.<br>💌 Keep your assignment secret until gift day.</div><div style="border-top:1px solid #ffffff22;margin-top:18px;padding-top:15px"><div class="kicker">A tiny reminder</div><p class="hint" style="margin-top:8px">The best gifts aren't always the biggest. They're the ones that say, “I thought of you.”</p></div></section>
+<section class="panel wide"><div class="inner"><div class="kicker">Your secret is waiting</div><h2 id="revealTitle">A little gift is waiting for you</h2><p class="hint" id="revealHint">Open your personal reveal link to discover your Christmas friend.</p><div class="gift" id="gift"><span>A SECRET GIFT FOR YOU</span></div><div class="result" id="result">???</div><p class="small" id="revealStatus">Your assignment will appear here when you open your private link.</p><button class="secondary hidden" id="again">Hide my reveal</button></div></section>
+</div><div class="foot">Made with a little love, a little sparkle, and lots of Christmas spirit. ✦</div></div>
 <script>
 const $=id=>document.getElementById(id);
-let names=JSON.parse(localStorage.getItem('cf_names')||'[]');
-let assignments=JSON.parse(localStorage.getItem('cf_assignments')||'null');
-let revealed=new Set();
-function save(){localStorage.setItem('cf_names',JSON.stringify(names));}
-function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200);}
-function render(){
-  $('peopleList').innerHTML='';
-  names.forEach((n,i)=>{const chip=document.createElement('span');chip.className='person';chip.append(document.createTextNode(n));const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+n);x.onclick=()=>{names.splice(i,1);assignments=null;revealed.clear();save();localStorage.removeItem('cf_assignments');render();resetReveal();$('drawStatus').textContent='List changed. Draw again when everyone is added.'};chip.append(x);$('peopleList').append(chip)});
-  $('drawStatus').textContent=names.length+' participant'+(names.length===1?'':'s')+' added.';
-}
-function addName(){const n=$('nameInput').value.trim().replace(/\s+/g,' ');if(!n)return;if(names.some(x=>x.toLowerCase()===n.toLowerCase())){toast('That name is already on the list!');return}names.push(n);assignments=null;localStorage.removeItem('cf_assignments');revealed.clear();save();$('nameInput').value='';render();resetReveal();}
-$('addBtn').onclick=addName;$('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')addName()});
-$('sampleBtn').onclick=()=>{['Alex','Jamie','Taylor','Sam'].forEach(n=>{if(!names.some(x=>x.toLowerCase()===n.toLowerCase()))names.push(n)});assignments=null;localStorage.removeItem('cf_assignments');save();render();resetReveal();};
-$('clearBtn').onclick=()=>{if(!confirm('Clear the participant list and draw?'))return;names=[];assignments=null;revealed.clear();localStorage.removeItem('cf_assignments');save();render();resetReveal();};
-function resetReveal(){ $('revealSelect').innerHTML='<option value="">Choose your name</option>';names.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;$('revealSelect').append(o)});$('revealSelect').disabled=!assignments;$('revealBtn').disabled=!assignments;$('hideBtn').disabled=true;$('resultName').textContent='???';$('resultNote').textContent=assignments?'Choose your name, then reveal your Christmas friend.':'Your Christmas friend is waiting to be revealed.';$('giftBox').classList.remove('hidden');}
-function makeDraw(){
- if(names.length<2){toast('Add at least 2 people first.');return}
- // Sattolo's algorithm creates one cycle: no participant can draw themselves.
- let shuffled=[...names];for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*i);[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
- assignments={};names.forEach((n,i)=>assignments[n]=shuffled[(i+1)%shuffled.length]);
- localStorage.setItem('cf_assignments',JSON.stringify(assignments));revealed.clear();resetReveal();$('drawStatus').textContent='The draw is complete! Each person has one secret friend.';toast('The Christmas draw is ready! 🎁');
-}
-$('drawBtn').onclick=makeDraw;
-$('revealBtn').onclick=()=>{const who=$('revealSelect').value;if(!who||!assignments)return;$('resultName').textContent=assignments[who];$('resultNote').textContent='Shhh… '+who+', keep it a secret!';$('hideBtn').disabled=false;$('giftBox').classList.add('hidden');revealed.add(who);};
-$('hideBtn').onclick=()=>{$('resultName').textContent='???';$('resultNote').textContent='Reveal hidden. Pass the device to the next person.';$('giftBox').classList.remove('hidden');$('hideBtn').disabled=true;$('revealSelect').value='';};
-if(assignments && names.length>=2){ // Restore a valid saved draw only when the participant list still matches.
- const keys=Object.keys(assignments);if(keys.length!==names.length||!names.every(n=>keys.includes(n))){assignments=null;localStorage.removeItem('cf_assignments')}
-}
-render();resetReveal();
-
-// Countdown to Christmas Day, local device time.
-function tick(){const now=new Date(),target=new Date(now.getFullYear(),11,25,0,0,0);if(now>target)target.setFullYear(target.getFullYear()+1);let ms=target-now;const d=Math.floor(ms/86400000);ms%=86400000;const h=Math.floor(ms/3600000);ms%=3600000;const m=Math.floor(ms/60000);const s=Math.floor(ms/1000)%60;$('days').textContent=String(d).padStart(2,'0');$('hours').textContent=String(h).padStart(2,'0');$('mins').textContent=String(m).padStart(2,'0');$('secs').textContent=String(s).padStart(2,'0')}tick();setInterval(tick,1000);
-
-// Gentle original bell-like ambient loop via Web Audio; starts only after the user taps.
-let audioCtx=null,musicTimer=null,musicOn=false;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];let noteIndex=0;
-function playNote(){if(!audioCtx||!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[noteIndex++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.55);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.58)}
-$('musicBtn').onclick=async()=>{if(!musicOn){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();musicOn=true;playNote();musicTimer=setInterval(playNote,650);$('musicBtn').textContent='♫ Music: on'}else{musicOn=false;clearInterval(musicTimer);$('musicBtn').textContent='♫ Music: off'}};
-
-// Lightweight snowfall.
-const canvas=$('snow'),ctx=canvas.getContext('2d');let flakes=[];
-function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(100,Math.floor(innerWidth/9))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.6,v:Math.random()*.8+.35,dr:(Math.random()-.5)*.45}))}
-function snow(){ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,250,235,.75)';flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.dr;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0});requestAnimationFrame(snow)}
-addEventListener('resize',resize);resize();snow();
-</script>
-</body>
-</html>
+function tick(){let n=new Date(),t=new Date(n.getFullYear(),11,25);if(n>=t)t.setFullYear(t.getFullYear()+1);let x=t-n;[['d',86400000],['h',3600000],['m',60000],['s',1000]].forEach(([id,v])=>{let z=id==='s'?Math.floor(x/v)%60:Math.floor(x/v);$(id).textContent=String(z).padStart(2,'0');if(id!=='d')x%=v})}tick();setInterval(tick,1000);
+$('draw').onclick=async()=>{let names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean),secret=$('secret').value.trim();if(names.length<2){$('drawStatus').textContent='Please enter at least two names.';return}if(!secret){$('drawStatus').textContent='Enter your organiser secret.';return}if(new Set(names.map(x=>x.toLowerCase())).size!==names.length){$('drawStatus').textContent='Please remove duplicate names.';return}
+$('draw').disabled=true;$('drawStatus').textContent='Making the draw…';try{let r=await fetch('/.netlify/functions/draw',{method:'POST',headers:{'Content-Type':'application/json','x-organiser-secret':secret},body:JSON.stringify({names})});let j=await r.json();if(!r.ok)throw Error(j.error||'Could not complete the draw');$('drawStatus').textContent='Draw complete! Copy and privately send each link below:\n\n'+j.links.map(x=>x.name+': '+x.url).join('\n')+'\n\nKeep this list private. It contains every participant link.';}catch(e){$('drawStatus').textContent=e.message}finally{$('draw').disabled=false}};
+const token=new URLSearchParams(location.search).get('reveal');
+async function reveal(){if(!token)return; $('revealTitle').textContent='Your Christmas friend is…';$('revealHint').textContent='This is your personal secret reveal.';$('revealStatus').textContent='Opening your gift…';try{let r=await fetch('/.netlify/functions/reveal?token='+encodeURIComponent(token));let j=await r.json();if(!r.ok)throw Error(j.error||'This reveal link is not valid');$('result').textContent=j.friend;$('revealStatus').textContent='Shhh… keep it a secret!';$('gift').classList.add('hidden');$('again').classList.remove('hidden')}catch(e){$('revealStatus').textContent=e.message}}
+$('again').onclick=()=>{$('result').textContent='???';$('gift').classList.remove('hidden');$('revealStatus').textContent='Reveal hidden on this screen. Remember, anyone with your link can open it again.';$('again').classList.add('hidden')};reveal();
+let ac,playing=false,timer;const tones=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];let ni=0;
+function bell(){if(!playing)return;let o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=tones[ni++%tones.length];g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.04,ac.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.5);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.52)}
+$('music').onclick=async()=>{if(!playing){ac=ac||new(window.AudioContext||window.webkitAudioContext)();await ac.resume();playing=true;bell();timer=setInterval(bell,650);$('music').textContent='♫ Music: on'}else{playing=false;clearInterval(timer);$('music').textContent='♫ Music: off'}};
+const c=$('snow'),ctx=c.getContext('2d');let flakes=[];function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(90,Math.floor(innerWidth/10))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,v:Math.random()*.8+.3}))}function snow(){ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,250,235,.7)';flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();f.y+=f.v;if(f.y>innerHeight)f.y=-4;if(f.x>innerWidth)f.x=0});requestAnimationFrame(snow)}addEventListener('resize',resize);resize();snow();
+</script></body></html>
